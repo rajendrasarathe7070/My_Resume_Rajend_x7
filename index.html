@@ -1,351 +1,1473 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rajendra Sarathe | Portfolio & Resume</title>
-    <!-- QR Code Library -->
-    <script src="https://cloudflare.com"></script>
-    <style>
-        :root {
-            --primary: #1e3a8a;
-            --secondary: #2563eb;
-            --text-dark: #1f2937;
-            --text-muted: #4b5563;
-            --bg-light: #f3f4f6;
-            --white: #ffffff;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rajendra Sarathe | Python & Full-Stack Web Developer</title>
+<meta name="description" content="Portfolio of Rajendra Sarathe — Computer Science & Engineering student, Python and Full-Stack Web Developer.">
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+<!-- Bootstrap 5 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<!-- Google Font -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 
-        body {
-            background-color: var(--bg-light);
-            color: var(--text-dark);
-            line-height: 1.6;
-            padding: 20px;
-        }
+<style>
+  :root{
+    --bg:        #0b1120;
+    --bg-alt:    #111a2e;
+    --card:      #16223c;
+    --border:    #243252;
+    --text:      #e6edf7;
+    --muted:     #93a3bd;
+    --accent:    #38bdf8;
+    --accent-2:  #818cf8;
+    --grad:      linear-gradient(135deg,#38bdf8 0%,#818cf8 50%,#c084fc 100%);
+  }
 
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            background: var(--white);
-            padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-        }
+  *{ scroll-behavior:smooth; }
 
-        /* Header Section */
-        header {
-            text-align: center;
-            border-bottom: 2px solid var(--primary);
-            padding-bottom: 20px;
-            margin-bottom: 25px;
-        }
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Outfit',system-ui,-apple-system,sans-serif;
+    overflow-x:hidden;
+    line-height:1.7;
+  }
 
-        header h1 {
-            color: var(--primary);
-            font-size: 2.2rem;
-            letter-spacing: 1px;
-        }
+  ::selection{ background:var(--accent); color:#04101f; }
 
-        header .subtitle {
-            font-weight: 600;
-            color: var(--text-dark);
-            margin: 5px 0 10px;
-            font-size: 1.05rem;
-        }
+  /* ---------- Scrollbar ---------- */
+  ::-webkit-scrollbar{ width:10px; }
+  ::-webkit-scrollbar-track{ background:var(--bg); }
+  ::-webkit-scrollbar-thumb{ background:var(--border); border-radius:10px; }
+  ::-webkit-scrollbar-thumb:hover{ background:var(--accent); }
 
-        .contact-info {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-        }
+  /* ---------- Helpers ---------- */
+  .grad-text{
+    background:var(--grad);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .section{ padding:90px 0; }
+  .section-alt{ background:var(--bg-alt); }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    color:var(--accent);
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    font-size:.78rem;
+    font-weight:600;
+  }
+  .section-title{
+    font-weight:800;
+    font-size:clamp(1.8rem,4vw,2.6rem);
+    letter-spacing:-.02em;
+  }
+  .section-title::after{
+    content:"";
+    display:block;
+    width:64px; height:4px;
+    margin-top:14px;
+    border-radius:4px;
+    background:var(--grad);
+  }
+  .section-alt .section-title::after{ margin-left:auto; margin-right:auto; }
 
-        .contact-info a {
-            color: var(--secondary);
-            text-decoration: none;
-            margin: 0 5px;
-        }
+  /* ---------- Navbar ---------- */
+  .navbar{
+    background:rgba(11,17,32,.72);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid transparent;
+    transition:.35s;
+    padding:.9rem 0;
+  }
+  .navbar.scrolled{
+    background:rgba(11,17,32,.95);
+    border-bottom-color:var(--border);
+    padding:.55rem 0;
+  }
+  .navbar-brand{
+    font-weight:800;
+    font-size:1.35rem;
+    letter-spacing:-.02em;
+  }
+  .navbar-brand span{ color:var(--accent); }
+  .nav-link{
+    color:var(--muted)!important;
+    font-weight:500;
+    margin:0 .35rem;
+    position:relative;
+    transition:.25s;
+  }
+  .nav-link::after{
+    content:"";
+    position:absolute;
+    left:50%; bottom:2px;
+    width:0; height:2px;
+    background:var(--grad);
+    border-radius:2px;
+    transform:translateX(-50%);
+    transition:.3s;
+  }
+  .nav-link:hover,
+  .nav-link.active{ color:var(--text)!important; }
+  .nav-link:hover::after,
+  .nav-link.active::after{ width:70%; }
+  .navbar-toggler{
+    border:1px solid var(--border);
+    padding:.35rem .6rem;
+  }
+  .navbar-toggler:focus{ box-shadow:none; }
+  .navbar-toggler-icon{
+    background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%2338bdf8' stroke-linecap='round' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+  }
 
-        .contact-info a:hover {
-            text-decoration: underline;
-        }
+  /* ---------- Buttons ---------- */
+  .btn-grad{
+    background:var(--grad);
+    color:#04101f;
+    font-weight:700;
+    border:none;
+    border-radius:50px;
+    padding:.72rem 1.9rem;
+    transition:.3s;
+    box-shadow:0 8px 26px -8px rgba(56,189,248,.65);
+  }
+  .btn-grad:hover{
+    color:#04101f;
+    transform:translateY(-3px);
+    box-shadow:0 14px 34px -8px rgba(129,140,248,.75);
+  }
+  .btn-outline-soft{
+    border:1.5px solid var(--border);
+    color:var(--text);
+    font-weight:600;
+    border-radius:50px;
+    padding:.72rem 1.9rem;
+    transition:.3s;
+    background:transparent;
+  }
+  .btn-outline-soft:hover{
+    border-color:var(--accent);
+    color:var(--accent);
+    transform:translateY(-3px);
+    background:rgba(56,189,248,.07);
+  }
 
-        /* Sections */
-        section {
-            margin-bottom: 25px;
-        }
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    position:relative;
+    padding:120px 0 80px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    top:-25%; right:-12%;
+    width:720px; height:720px;
+    background:radial-gradient(circle,rgba(56,189,248,.17),transparent 62%);
+    filter:blur(20px);
+    pointer-events:none;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    bottom:-32%; left:-14%;
+    width:620px; height:620px;
+    background:radial-gradient(circle,rgba(192,132,252,.15),transparent 62%);
+    filter:blur(20px);
+    pointer-events:none;
+  }
+  .hero .container{ position:relative; z-index:2; }
+  .hero-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:.5rem;
+    background:rgba(56,189,248,.11);
+    border:1px solid rgba(56,189,248,.35);
+    color:var(--accent);
+    padding:.42rem 1rem;
+    border-radius:50px;
+    font-size:.83rem;
+    font-weight:600;
+    font-family:'JetBrains Mono',monospace;
+    margin-bottom:1.4rem;
+  }
+  .pulse-dot{
+    width:8px; height:8px;
+    border-radius:50%;
+    background:#22c55e;
+    box-shadow:0 0 0 0 rgba(34,197,94,.75);
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{
+    70%{ box-shadow:0 0 0 10px rgba(34,197,94,0); }
+    100%{ box-shadow:0 0 0 0 rgba(34,197,94,0); }
+  }
+  .hero h1{
+    font-size:clamp(2.4rem,6.2vw,4.1rem);
+    font-weight:800;
+    line-height:1.08;
+    letter-spacing:-.03em;
+    margin-bottom:.6rem;
+  }
+  .hero-role{
+    font-family:'JetBrains Mono',monospace;
+    font-size:clamp(1rem,2.2vw,1.3rem);
+    color:var(--accent);
+    font-weight:600;
+    margin-bottom:1.3rem;
+  }
+  .hero-role .type::after{
+    content:"|";
+    animation:blink 1s step-end infinite;
+    color:var(--accent-2);
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+  .hero p.lead-text{
+    color:var(--muted);
+    max-width:560px;
+    font-size:1.03rem;
+  }
 
-        h2 {
-            color: var(--primary);
-            font-size: 1.15rem;
-            text-transform: uppercase;
-            border-bottom: 1.5px solid #cbd5e1;
-            padding-bottom: 5px;
-            margin-bottom: 12px;
-            letter-spacing: 0.5px;
-        }
+  .social-row{
+    display:flex;
+    gap:.7rem;
+    margin-top:1.6rem;
+  }
+  .social-btn{
+    width:46px; height:46px;
+    display:grid; place-items:center;
+    border-radius:14px;
+    background:var(--card);
+    border:1px solid var(--border);
+    color:var(--muted);
+    font-size:1.12rem;
+    transition:.3s;
+    text-decoration:none;
+  }
+  .social-btn:hover{
+    color:var(--accent);
+    border-color:var(--accent);
+    transform:translateY(-4px);
+    box-shadow:0 10px 24px -10px rgba(56,189,248,.7);
+  }
 
-        /* Skills Grid */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: 200px 1fr;
-            gap: 8px 15px;
-            font-size: 0.95rem;
-        }
+  /* Hero visual card */
+  .hero-card{
+    background:linear-gradient(160deg,var(--card),#0f1a30);
+    border:1px solid var(--border);
+    border-radius:24px;
+    padding:2rem;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 30px 70px -30px rgba(0,0,0,.85);
+  }
+  .hero-card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:var(--grad);
+    opacity:.07;
+    pointer-events:none;
+  }
+  .avatar-ring{
+    width:118px; height:118px;
+    margin:0 auto 1.2rem;
+    border-radius:50%;
+    display:grid; place-items:center;
+    background:var(--grad);
+    padding:4px;
+  }
+  .avatar-inner{
+    width:100%; height:100%;
+    border-radius:50%;
+    background:var(--bg-alt);
+    display:grid; place-items:center;
+    font-size:2.3rem;
+    font-weight:800;
+    color:var(--accent);
+    letter-spacing:-.02em;
+  }
+  .stat-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:.9rem;
+    margin-top:1.5rem;
+  }
+  .stat-box{
+    background:rgba(56,189,248,.06);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:.95rem;
+    text-align:center;
+    transition:.3s;
+  }
+  .stat-box:hover{
+    border-color:var(--accent);
+    transform:translateY(-4px);
+  }
+  .stat-box .num{
+    font-size:1.45rem;
+    font-weight:800;
+    color:var(--accent);
+    line-height:1.2;
+  }
+  .stat-box .lbl{
+    font-size:.76rem;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    font-weight:600;
+  }
 
-        .skill-category {
-            font-weight: 700;
-            color: var(--text-dark);
-        }
+  /* ---------- Cards ---------- */
+  .glass-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:1.7rem;
+    height:100%;
+    transition:.35s;
+    position:relative;
+    overflow:hidden;
+  }
+  .glass-card::after{
+    content:"";
+    position:absolute;
+    top:0; left:0;
+    width:100%; height:3px;
+    background:var(--grad);
+    transform:scaleX(0);
+    transform-origin:left;
+    transition:.4s;
+  }
+  .glass-card:hover{
+    transform:translateY(-7px);
+    border-color:rgba(56,189,248,.45);
+    box-shadow:0 22px 50px -24px rgba(56,189,248,.55);
+  }
+  .glass-card:hover::after{ transform:scaleX(1); }
 
-        /* Experience & Projects */
-        .item {
-            margin-bottom: 15px;
-        }
+  /* ---------- Skill chips ---------- */
+  .skill-chip{
+    display:inline-flex;
+    align-items:center;
+    gap:.45rem;
+    background:rgba(56,189,248,.09);
+    border:1px solid var(--border);
+    color:var(--text);
+    padding:.42rem .95rem;
+    border-radius:50px;
+    font-size:.87rem;
+    font-weight:500;
+    margin:0 .4rem .6rem 0;
+    transition:.25s;
+  }
+  .skill-chip:hover{
+    background:rgba(56,189,248,.2);
+    border-color:var(--accent);
+    color:var(--accent);
+    transform:translateY(-2px);
+  }
+  .skill-chip i{ color:var(--accent); font-size:.9rem; }
 
-        .item-header {
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            font-weight: 700;
-            color: var(--text-dark);
-        }
+  .skill-cat-icon{
+    width:52px; height:52px;
+    border-radius:16px;
+    display:grid; place-items:center;
+    font-size:1.4rem;
+    background:var(--grad);
+    color:#04101f;
+    margin-bottom:1rem;
+  }
 
-        .item-sub {
-            color: var(--secondary);
-            font-weight: 600;
-            font-size: 0.92rem;
-            margin-bottom: 5px;
-        }
+  /* ---------- Timeline ---------- */
+  .timeline{
+    position:relative;
+    padding-left:34px;
+  }
+  .timeline::before{
+    content:"";
+    position:absolute;
+    left:9px; top:6px; bottom:6px;
+    width:2px;
+    background:linear-gradient(180deg,var(--accent),var(--accent-2),transparent);
+    border-radius:2px;
+  }
+  .tl-item{
+    position:relative;
+    padding-bottom:2.2rem;
+  }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-item::before{
+    content:"";
+    position:absolute;
+    left:-31px; top:6px;
+    width:14px; height:14px;
+    border-radius:50%;
+    background:var(--bg);
+    border:3px solid var(--accent);
+    box-shadow:0 0 0 4px rgba(56,189,248,.14);
+    transition:.3s;
+  }
+  .tl-item:hover::before{
+    background:var(--accent);
+    box-shadow:0 0 0 7px rgba(56,189,248,.2);
+  }
+  .tl-date{
+    display:inline-block;
+    font-family:'JetBrains Mono',monospace;
+    font-size:.78rem;
+    font-weight:600;
+    color:var(--accent);
+    background:rgba(56,189,248,.1);
+    border:1px solid rgba(56,189,248,.28);
+    padding:.22rem .78rem;
+    border-radius:50px;
+    margin-bottom:.55rem;
+  }
+  .tl-title{
+    font-weight:700;
+    font-size:1.13rem;
+    margin-bottom:.15rem;
+  }
+  .tl-org{
+    color:var(--muted);
+    font-size:.92rem;
+    margin-bottom:.75rem;
+  }
+  .tl-list{
+    list-style:none;
+    padding:0;
+    margin:0;
+  }
+  .tl-list li{
+    position:relative;
+    padding-left:1.35rem;
+    color:var(--muted);
+    font-size:.94rem;
+    margin-bottom:.45rem;
+  }
+  .tl-list li::before{
+    content:"▹";
+    position:absolute;
+    left:0;
+    color:var(--accent);
+    font-weight:700;
+  }
 
-        ul {
-            padding-left: 20px;
-            font-size: 0.95rem;
-        }
+  /* ---------- Project ---------- */
+  .project-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:22px;
+    overflow:hidden;
+    height:100%;
+    transition:.35s;
+    display:flex;
+    flex-direction:column;
+  }
+  .project-card:hover{
+    transform:translateY(-8px);
+    border-color:rgba(56,189,248,.5);
+    box-shadow:0 28px 60px -28px rgba(56,189,248,.6);
+  }
+  .project-top{
+    height:170px;
+    background:linear-gradient(135deg,#1c2c4d,#0f1a30);
+    display:grid;
+    place-items:center;
+    position:relative;
+    overflow:hidden;
+    border-bottom:1px solid var(--border);
+  }
+  .project-top::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      radial-gradient(circle at 25% 30%,rgba(56,189,248,.28),transparent 55%),
+      radial-gradient(circle at 78% 72%,rgba(192,132,252,.25),transparent 55%);
+  }
+  .project-top i{
+    font-size:3.2rem;
+    color:var(--accent);
+    position:relative;
+    z-index:1;
+    transition:.4s;
+  }
+  .project-card:hover .project-top i{
+    transform:scale(1.14) rotate(-6deg);
+  }
+  .project-body{
+    padding:1.5rem;
+    display:flex;
+    flex-direction:column;
+    flex:1;
+  }
+  .tech-badge{
+    display:inline-block;
+    font-family:'JetBrains Mono',monospace;
+    font-size:.72rem;
+    font-weight:600;
+    color:var(--accent-2);
+    background:rgba(129,140,248,.12);
+    border:1px solid rgba(129,140,248,.3);
+    padding:.2rem .65rem;
+    border-radius:6px;
+    margin:0 .35rem .5rem 0;
+  }
 
-        li {
-            margin-bottom: 4px;
-        }
+  /* ---------- Certification ---------- */
+  .cert-item{
+    display:flex;
+    gap:1rem;
+    align-items:flex-start;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:1.1rem 1.25rem;
+    height:100%;
+    transition:.3s;
+  }
+  .cert-item:hover{
+    border-color:var(--accent);
+    transform:translateX(6px);
+    background:#1a2947;
+  }
+  .cert-ico{
+    flex-shrink:0;
+    width:42px; height:42px;
+    border-radius:12px;
+    display:grid; place-items:center;
+    background:rgba(56,189,248,.13);
+    color:var(--accent);
+    font-size:1.15rem;
+  }
 
-        /* QR & Action Bar */
-        .qr-section {
-            margin-top: 30px;
-            padding: 20px;
-            background: #eff6ff;
-            border: 1px dashed var(--secondary);
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
+  /* ---------- Education ---------- */
+  .edu-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-left:4px solid var(--accent);
+    border-radius:16px;
+    padding:1.5rem 1.6rem;
+    transition:.35s;
+  }
+  .edu-card:hover{
+    border-left-color:var(--accent-2);
+    transform:translateY(-5px);
+    box-shadow:0 20px 46px -24px rgba(56,189,248,.55);
+  }
+  .cgpa-pill{
+    font-family:'JetBrains Mono',monospace;
+    font-size:.8rem;
+    font-weight:600;
+    background:var(--grad);
+    color:#04101f;
+    padding:.25rem .8rem;
+    border-radius:50px;
+    display:inline-block;
+  }
 
-        .qr-text h3 {
-            color: var(--primary);
-            margin-bottom: 5px;
-        }
+  /* ---------- Contact ---------- */
+  .contact-card{
+    display:flex;
+    align-items:center;
+    gap:1rem;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:1.15rem 1.35rem;
+    text-decoration:none;
+    color:var(--text);
+    transition:.3s;
+    height:100%;
+  }
+  .contact-card:hover{
+    border-color:var(--accent);
+    transform:translateY(-5px);
+    color:var(--text);
+    box-shadow:0 18px 42px -22px rgba(56,189,248,.6);
+  }
+  .contact-ico{
+    flex-shrink:0;
+    width:48px; height:48px;
+    border-radius:14px;
+    display:grid; place-items:center;
+    background:rgba(56,189,248,.12);
+    color:var(--accent);
+    font-size:1.25rem;
+  }
+  .contact-card small{ color:var(--muted); }
 
-        .qr-text p {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            margin-bottom: 10px;
-        }
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--bg-alt);
+    border-top:1px solid var(--border);
+    padding:2.2rem 0;
+    color:var(--muted);
+    font-size:.9rem;
+  }
 
-        .btn {
-            background: var(--primary);
-            color: var(--white);
-            border: none;
-            padding: 10px 18px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 0.9rem;
-            font-weight: 600;
-            transition: background 0.3s;
-        }
+  /* ---------- Back to top ---------- */
+  #toTop{
+    position:fixed;
+    right:22px; bottom:22px;
+    width:48px; height:48px;
+    border-radius:50%;
+    border:none;
+    background:var(--grad);
+    color:#04101f;
+    font-size:1.2rem;
+    display:grid; place-items:center;
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(16px);
+    transition:.35s;
+    z-index:999;
+    box-shadow:0 12px 30px -10px rgba(56,189,248,.8);
+  }
+  #toTop.show{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
+  }
 
-        .btn:hover {
-            background: var(--secondary);
-        }
+  /* ---------- Reveal animation ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(38px);
+    transition:opacity .7s ease, transform .7s cubic-bezier(.22,1,.36,1);
+  }
+  .reveal.visible{
+    opacity:1;
+    transform:translateY(0);
+  }
 
-        #qrcode {
-            background: white;
-            padding: 10px;
-            border-radius: 6px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-        }
-
-        /* Print Styles */
-        @media print {
-            body { background: white; padding: 0; }
-            .container { box-shadow: none; padding: 10px; }
-            .no-print { display: none; }
-        }
-
-        @media (max-width: 600px) {
-            .skills-grid { grid-template-columns: 1fr; gap: 3px; }
-            .skill-category { margin-top: 8px; }
-            .container { padding: 20px; }
-        }
-    </style>
+  @media (max-width: 991px){
+    .hero{ text-align:center; padding-top:110px; }
+    .hero p.lead-text{ margin-left:auto; margin-right:auto; }
+    .social-row{ justify-content:center; }
+    .hero-card{ margin-top:2.5rem; }
+    .navbar-collapse{
+      background:var(--bg-alt);
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:1rem;
+      margin-top:.8rem;
+    }
+    .nav-link{ margin:.3rem 0; }
+  }
+  @media (max-width: 576px){
+    .section{ padding:64px 0; }
+    .glass-card{ padding:1.35rem; }
+    .hero-card{ padding:1.5rem; }
+  }
+</style>
 </head>
 <body>
 
-<div class="container">
-    <header>
-        <h1>RAJENDRA SARATHE</h1>
-        <div class="subtitle">Computer Science & Engineering Student | Python & Full-Stack Web Developer</div>
-        <div class="contact-info">
-            Harsud, Madhya Pradesh • +91 9302707097 • <a href="mailto:rajendrasarathe144@gmail.com">rajendrasarathe144@gmail.com</a><br>
-            LinkedIn: <a href="https://linkedin.com" target="_blank">https://linkedin.com</a> • 
-            GitHub: <a href="https://github.com" target="_blank">https://github.com</a>
-        </div>
-    </header>
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="#home">
+      Rajendra<span>.</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navMenu" aria-controls="navMenu"
+            aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+        <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+        <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+          <a class="btn btn-grad btn-sm px-4" href="mailto:rajendrasarathe144@gmail.com">
+            <i class="bi bi-envelope-fill me-1"></i>Hire Me
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
 
-    <section>
-        <h2>Engineering Summary</h2>
-        <p style="font-size: 0.95rem;">
-            Results-driven Computer Science & Engineering diploma student with strong foundational knowledge in backend and frontend web development using Python, Django, PHP, SQL, and Bootstrap. Hands-on experience in building responsive institutional web applications, configuring enterprise network infrastructure, and developing embedded automation systems. Eager to apply software engineering principles to build scalable, efficient, and user-centric applications.
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="row align-items-center g-5">
+
+      <!-- Left -->
+      <div class="col-lg-7">
+        <div class="hero-badge">
+          <span class="pulse-dot"></span> Available for Internships &amp; Freelance
+        </div>
+
+        <h1>
+          Hi, I'm <span class="grad-text">Rajendra Sarathe</span>
+        </h1>
+
+        <div class="hero-role">
+          <span class="type" id="typed"></span>
+        </div>
+
+        <p class="lead-text">
+          Results-driven Computer Science &amp; Engineering diploma student with strong
+          foundations in backend and frontend web development using
+          <strong style="color:var(--text)">Python, Django, PHP &amp; SQL</strong>.
+          I build responsive institutional web applications, configure enterprise
+          network infrastructure, and develop embedded automation systems.
         </p>
-    </section>
 
-    <section>
-        <h2>Technical Skills</h2>
-        <div class="skills-grid">
-            <div class="skill-category">Programming & Web:</div>
-            <div>Python, PHP, SQL, HTML5, CSS3, Bootstrap 5</div>
-
-            <div class="skill-category">Frameworks & Libraries:</div>
-            <div>Django, Pandas & NumPy (Data Science Basics)</div>
-
-            <div class="skill-category">Databases & Analytics:</div>
-            <div>MySQL, SQLite, Power BI, MS Excel</div>
-
-            <div class="skill-category">Networking & Hardware:</div>
-            <div>LAN/WAN Configuration, IP Addressing, Subnetting, Routers & Switches, Arduino Microcontrollers</div>
-
-            <div class="skill-category">Developer Tools & IDEs:</div>
-            <div>PyCharm, Visual Studio Code, Git/GitHub, MS Office</div>
-
-            <div class="skill-category">Core Competencies:</div>
-            <div>Problem Solving, Analytical Thinking, System Troubleshooting, Time Management, Team Collaboration</div>
+        <div class="d-flex flex-wrap gap-3 mt-4 justify-content-lg-start justify-content-center">
+          <a href="#projects" class="btn btn-grad">
+            <i class="bi bi-code-slash me-2"></i>View Projects
+          </a>
+          <a href="#contact" class="btn btn-outline-soft">
+            <i class="bi bi-chat-dots me-2"></i>Let's Talk
+          </a>
         </div>
-    </section>
 
-    <section>
-        <h2>Technical Experience</h2>
-        <div class="item">
-            <div class="item-header">
-                <span>Computer Network Intern — Netlink, Khandwa</span>
-                <span>Aug 2026 (2 Weeks)</span>
+        <div class="social-row justify-content-lg-start justify-content-center">
+          <a class="social-btn" href="https://github.com/rajendrasarathe7070"
+             target="_blank" rel="noopener" aria-label="GitHub">
+            <i class="bi bi-github"></i>
+          </a>
+          <a class="social-btn" href="https://linkedin.com/in/rajendra-sarathe"
+             target="_blank" rel="noopener" aria-label="LinkedIn">
+            <i class="bi bi-linkedin"></i>
+          </a>
+          <a class="social-btn" href="mailto:rajendrasarathe144@gmail.com" aria-label="Email">
+            <i class="bi bi-envelope-fill"></i>
+          </a>
+          <a class="social-btn" href="tel:+919302707097" aria-label="Phone">
+            <i class="bi bi-telephone-fill"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right -->
+      <div class="col-lg-5">
+        <div class="hero-card text-center">
+          <div class="avatar-ring">
+            <div class="avatar-inner">RS</div>
+          </div>
+          <h5 class="fw-bold mb-1">Rajendra Sarathe</h5>
+          <p class="text-secondary mb-0" style="color:var(--muted)!important;font-size:.92rem">
+            <i class="bi bi-geo-alt-fill me-1" style="color:var(--accent)"></i>
+            Harsud, Madhya Pradesh
+          </p>
+
+          <div class="stat-grid">
+            <div class="stat-box">
+              <div class="num">7.02</div>
+              <div class="lbl">CGPA</div>
             </div>
-            <ul>
-                <li>Configured, deployed, and troubleshot Local Area Networks (LAN), routers, and switches to ensure uninterrupted enterprise connectivity.</li>
+            <div class="stat-box">
+              <div class="num">8+</div>
+              <div class="lbl">Modules Built</div>
+            </div>
+            <div class="stat-box">
+              <div class="num">5</div>
+              <div class="lbl">Certifications</div>
+            </div>
+            <div class="stat-box">
+              <div class="num">2</div>
+              <div class="lbl">Internships</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="section section-alt" id="about">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="eyebrow">Who I Am</div>
+      <h2 class="section-title">About Me</h2>
+    </div>
+
+    <div class="row g-4 align-items-stretch">
+      <div class="col-lg-7 reveal">
+        <div class="glass-card">
+          <h5 class="fw-bold mb-3">
+            <i class="bi bi-person-badge me-2" style="color:var(--accent)"></i>
+            Engineering Summary
+          </h5>
+          <p style="color:var(--muted)">
+            I'm a Computer Science &amp; Engineering diploma student at
+            <strong style="color:var(--text)">Government Polytechnic College, Harsud</strong>,
+            passionate about building clean, scalable and user-centric software.
+            My core strength lies in <strong style="color:var(--text)">Python &amp; Django</strong>
+            backend development paired with modern responsive frontends built on
+            <strong style="color:var(--text)">Bootstrap 5</strong>.
+          </p>
+          <p style="color:var(--muted)" class="mb-0">
+            Alongside development, I've gained hands-on exposure to enterprise
+            <strong style="color:var(--text)">networking</strong> (LAN/WAN, routing, subnetting) and
+            <strong style="color:var(--text)">embedded automation</strong> using Arduino.
+            I enjoy solving real-world problems, debugging bottlenecks, and
+            documenting systems properly so teams can move faster.
+          </p>
+
+          <hr style="border-color:var(--border);opacity:1;margin:1.7rem 0">
+
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <i class="bi bi-check-circle-fill" style="color:var(--accent)"></i>
+                <span style="color:var(--muted)">Full-Stack Web Development</span>
+              </div>
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <i class="bi bi-check-circle-fill" style="color:var(--accent)"></i>
+                <span style="color:var(--muted)">Responsive UI Design</span>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-check-circle-fill" style="color:var(--accent)"></i>
+                <span style="color:var(--muted)">Database Design (MySQL)</span>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <i class="bi bi-check-circle-fill" style="color:var(--accent)"></i>
+                <span style="color:var(--muted)">Network Configuration</span>
+              </div>
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <i class="bi bi-check-circle-fill" style="color:var(--accent)"></i>
+                <span style="color:var(--muted)">Arduino / IoT Automation</span>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-check-circle-fill" style="color:var(--accent)"></i>
+                <span style="color:var(--muted)">Data Analytics &amp; Power BI</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-5 reveal">
+        <div class="glass-card">
+          <h5 class="fw-bold mb-4">
+            <i class="bi bi-lightning-charge-fill me-2" style="color:var(--accent)"></i>
+            Core Competencies
+          </h5>
+
+          <div class="mb-3">
+            <div class="d-flex justify-content-between mb-1">
+              <span style="color:var(--muted);font-size:.9rem">Problem Solving</span>
+              <span style="color:var(--accent);font-size:.85rem;font-family:'JetBrains Mono',monospace">90%</span>
+            </div>
+            <div class="progress" style="height:7px;background:var(--border)">
+              <div class="progress-bar" style="width:90%;background:var(--grad)"></div>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <div class="d-flex justify-content-between mb-1">
+              <span style="color:var(--muted);font-size:.9rem">Analytical Thinking</span>
+              <span style="color:var(--accent);font-size:.85rem;font-family:'JetBrains Mono',monospace">85%</span>
+            </div>
+            <div class="progress" style="height:7px;background:var(--border)">
+              <div class="progress-bar" style="width:85%;background:var(--grad)"></div>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <div class="d-flex justify-content-between mb-1">
+              <span style="color:var(--muted);font-size:.9rem">System Troubleshooting</span>
+              <span style="color:var(--accent);font-size:.85rem;font-family:'JetBrains Mono',monospace">88%</span>
+            </div>
+            <div class="progress" style="height:7px;background:var(--border)">
+              <div class="progress-bar" style="width:88%;background:var(--grad)"></div>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <div class="d-flex justify-content-between mb-1">
+              <span style="color:var(--muted);font-size:.9rem">Time Management</span>
+              <span style="color:var(--accent);font-size:.85rem;font-family:'JetBrains Mono',monospace">82%</span>
+            </div>
+            <div class="progress" style="height:7px;background:var(--border)">
+              <div class="progress-bar" style="width:82%;background:var(--grad)"></div>
+            </div>
+          </div>
+
+          <div class="mb-0">
+            <div class="d-flex justify-content-between mb-1">
+              <span style="color:var(--muted);font-size:.9rem">Team Collaboration</span>
+              <span style="color:var(--accent);font-size:.85rem;font-family:'JetBrains Mono',monospace">87%</span>
+            </div>
+            <div class="progress" style="height:7px;background:var(--border)">
+              <div class="progress-bar" style="width:87%;background:var(--grad)"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section class="section" id="skills">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="eyebrow">What I Work With</div>
+      <h2 class="section-title">Technical Skills</h2>
+    </div>
+
+    <div class="row g-4">
+
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="glass-card">
+          <div class="skill-cat-icon"><i class="bi bi-code-square"></i></div>
+          <h6 class="fw-bold mb-3">Programming &amp; Web</h6>
+          <div>
+            <span class="skill-chip"><i class="bi bi-filetype-py"></i>Python</span>
+            <span class="skill-chip"><i class="bi bi-filetype-php"></i>PHP</span>
+            <span class="skill-chip"><i class="bi bi-database"></i>SQL</span>
+            <span class="skill-chip"><i class="bi bi-filetype-html"></i>HTML5</span>
+            <span class="skill-chip"><i class="bi bi-filetype-css"></i>CSS3</span>
+            <span class="skill-chip"><i class="bi bi-bootstrap-fill"></i>Bootstrap 5</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="glass-card">
+          <div class="skill-cat-icon"><i class="bi bi-boxes"></i></div>
+          <h6 class="fw-bold mb-3">Frameworks &amp; Libraries</h6>
+          <div>
+            <span class="skill-chip"><i class="bi bi-layers-fill"></i>Django</span>
+            <span class="skill-chip"><i class="bi bi-graph-up"></i>Pandas</span>
+            <span class="skill-chip"><i class="bi bi-bar-chart-fill"></i>NumPy</span>
+            <span class="skill-chip"><i class="bi bi-cpu-fill"></i>Data Science Basics</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="glass-card">
+          <div class="skill-cat-icon"><i class="bi bi-database-fill-gear"></i></div>
+          <h6 class="fw-bold mb-3">Databases &amp; Analytics</h6>
+          <div>
+            <span class="skill-chip"><i class="bi bi-server"></i>MySQL</span>
+            <span class="skill-chip"><i class="bi bi-hdd-stack"></i>SQLite</span>
+            <span class="skill-chip"><i class="bi bi-bar-chart-line-fill"></i>Power BI</span>
+            <span class="skill-chip"><i class="bi bi-file-earmark-spreadsheet"></i>MS Excel</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="glass-card">
+          <div class="skill-cat-icon"><i class="bi bi-hdd-network"></i></div>
+          <h6 class="fw-bold mb-3">Networking &amp; Hardware</h6>
+          <div>
+            <span class="skill-chip"><i class="bi bi-diagram-3-fill"></i>LAN / WAN</span>
+            <span class="skill-chip"><i class="bi bi-globe2"></i>IP Addressing</span>
+            <span class="skill-chip"><i class="bi bi-signpost-split-fill"></i>Subnetting</span>
+            <span class="skill-chip"><i class="bi bi-router-fill"></i>Routers &amp; Switches</span>
+            <span class="skill-chip"><i class="bi bi-cpu"></i>Arduino</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="glass-card">
+          <div class="skill-cat-icon"><i class="bi bi-tools"></i></div>
+          <h6 class="fw-bold mb-3">Developer Tools &amp; IDEs</h6>
+          <div>
+            <span class="skill-chip"><i class="bi bi-window-stack"></i>PyCharm</span>
+            <span class="skill-chip"><i class="bi bi-file-code-fill"></i>VS Code</span>
+            <span class="skill-chip"><i class="bi bi-git"></i>Git / GitHub</span>
+            <span class="skill-chip"><i class="bi bi-microsoft"></i>MS Office</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="glass-card">
+          <div class="skill-cat-icon"><i class="bi bi-person-check-fill"></i></div>
+          <h6 class="fw-bold mb-3">Core Competencies</h6>
+          <div>
+            <span class="skill-chip"><i class="bi bi-lightbulb-fill"></i>Problem Solving</span>
+            <span class="skill-chip"><i class="bi bi-graph-up-arrow"></i>Analytical Thinking</span>
+            <span class="skill-chip"><i class="bi bi-wrench-adjustable"></i>Troubleshooting</span>
+            <span class="skill-chip"><i class="bi bi-clock-history"></i>Time Management</span>
+            <span class="skill-chip"><i class="bi bi-people-fill"></i>Teamwork</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+<section class="section section-alt" id="experience">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="eyebrow">Where I've Learned</div>
+      <h2 class="section-title">Technical Experience</h2>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-9">
+        <div class="timeline">
+
+          <!-- Internship 1 -->
+          <div class="tl-item reveal">
+            <div class="glass-card">
+              <span class="tl-date"><i class="bi bi-calendar3 me-1"></i>Aug 2026 · 2 Weeks</span>
+              <h5 class="tl-title">Computer Network Intern</h5>
+              <p class="tl-org">
+                <i class="bi bi-building me-1"></i>Netlink, Khandwa
+              </p>
+              <ul class="tl-list">
+                <li>Configured, deployed, and troubleshoot Local Area Networks (LAN), routers, and switches to ensure uninterrupted enterprise connectivity.</li>
                 <li>Diagnosed network latency and connectivity bottlenecks, reducing system downtime and improving infrastructure reliability.</li>
                 <li>Implemented IP addressing schemes, subnetting, and foundational network security protocols across client workstations.</li>
                 <li>Authored technical documentation for network topologies, hardware configurations, and diagnostic logs.</li>
-            </ul>
-        </div>
-
-        <div class="item">
-            <div class="item-header">
-                <span>Robotics & Automation Intern — Kamarta Robotics Technology & Automation Pvt Ltd</span>
-                <span>July 2025 (45 Days)</span>
+              </ul>
             </div>
-            <ul>
-                <li>Completed an intensive 45-day engineering training program in Robotics Science, securing 81.33% with a Grade 'A'.</li>
+          </div>
+
+          <!-- Internship 2 -->
+          <div class="tl-item reveal">
+            <div class="glass-card">
+              <span class="tl-date"><i class="bi bi-calendar3 me-1"></i>July 2025 · 45 Days</span>
+              <h5 class="tl-title">Robotics &amp; Automation Intern</h5>
+              <p class="tl-org">
+                <i class="bi bi-building me-1"></i>Kamarta Robotics Technology &amp; Automation Pvt Ltd
+              </p>
+              <ul class="tl-list">
+                <li>Completed an intensive 45-day engineering training program in Robotics Science, securing <strong style="color:var(--accent)">81.33%</strong> with Grade <strong style="color:var(--accent)">'A'</strong>.</li>
                 <li>Engineered "The Adaptive Automation" prototype using Arduino microcontrollers and sensor arrays to automate control workflows.</li>
                 <li>Programmed real-time sensor logic, debugged circuit bottlenecks, and calibrated hardware modules for consistent accuracy.</li>
-            </ul>
-        </div>
-    </section>
-
-    <section>
-        <h2>Engineering Projects</h2>
-        <div class="item">
-            <div class="item-header">
-                <span>College Website Development — Govt. Polytechnic College, Harsud</span>
-                <span style="font-weight: 500; font-size: 0.9rem;">Tech Stack: HTML5, CSS3, Bootstrap 5, PHP/SQL</span>
+              </ul>
             </div>
-            <ul>
-                <li>Architected and developed a responsive, multi-module institutional web portal for Govt. Polytechnic College, Harsud (Dist. Khandwa), M.P.</li>
-                <li>Engineered 8 structured functional modules including Home, About Us, Academics, Admissions, Campus Life, Student Corner, Placements, and Contact Us.</li>
-                <li>Implemented cross-browser compatibility, mobile-first grid layouts using Bootstrap 5, and clean information architecture for seamless student navigation.</li>
-            </ul>
-        </div>
-    </section>
+          </div>
 
-    <section>
-        <h2>Education</h2>
-        <div class="item">
-            <div class="item-header">
-                <span>Government Polytechnic College — Harsud, Madhya Pradesh</span>
-                <span>2024 – 2027 (Pursuing)</span>
-            </div>
-    <section>
-        <h2>Education</h2>
-        <div class="item">
-            <div class="item-header">
-                <span>Government Polytechnic College — Harsud, Madhya Pradesh</span>
-                <span>2024 – 2027 (Pursuing)</span>
-            </div>
-            <div class="item-sub">Diploma in Computer Science & Engineering • CGPA: 7.02</div>
         </div>
-
-        <div class="item">
-            <div class="item-header">
-                <span>Government CM RISE (Model) School — Harsud, Madhya Pradesh</span>
-                <span>2023 – 2024</span>
-            </div>
-            <div class="item-sub">Class 10th (Secondary Education) • Percentage: 74.6%</div>
-        </div>
-    </section>
-
-    <section>
-        <h2>Certifications</h2>
-        <ul>
-            <li><strong>Basic Python for Data Science</strong> — Online Technical Certification (December 2025)</li>
-            <li><strong>Domestic Data Entry Operator</strong> — IT-ITeS Sector Skill Certification (Class 10th)</li>
-            <li><strong>Microsoft Power BI Micro Certification</strong> — Skill Course (ISO 9001:2015 Certified)</li>
-            <li><strong>HTML & CSS Web Development Certification</strong> — LetsUpgrade</li>
-            <li><strong>Robotics Science Certification</strong> — Kamarta Robotics Technology & Automation Pvt Ltd (July 2025)</li>
-        </ul>
-    </section>
-
-    <!-- QR Code & Print Section -->
-    <div class="qr-section">
-        <div class="qr-text">
-            <h3>Scan to View Online Resume</h3>
-            <p id="url-display">Loading live URL...</p>
-            <button class="btn no-print" onclick="window.print()">Print / Save as PDF</button>
-        </div>
-        <div id="qrcode"></div>
+      </div>
     </div>
-</div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section class="section" id="projects">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="eyebrow">What I've Built</div>
+      <h2 class="section-title">Engineering Projects</h2>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+
+      <div class="col-lg-8 reveal">
+        <div class="project-card">
+          <div class="project-top">
+            <i class="bi bi-globe2"></i>
+          </div>
+          <div class="project-body">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+              <h5 class="fw-bold mb-0">College Website Development</h5>
+              <span class="badge rounded-pill"
+                    style="background:rgba(34,197,94,.15);color:#22c55e;border:1px solid rgba(34,197,94,.35);font-weight:600">
+                Completed
+              </span>
+            </div>
+            <p style="color:var(--muted);font-size:.93rem" class="mb-3">
+              <i class="bi bi-building me-1"></i>
+              Govt. Polytechnic College, Harsud (Dist. Khandwa), M.P.
+            </p>
+
+            <div class="mb-3">
+              <span class="tech-badge">HTML5</span>
+              <span class="tech-badge">CSS3</span>
+              <span class="tech-badge">Bootstrap 5</span>
+              <span class="tech-badge">PHP</span>
+              <span class="tech-badge">SQL</span>
+            </div>
+
+            <ul class="tl-list">
+              <li>Architected and developed a responsive, multi-module institutional web portal for Govt. Polytechnic College, Harsud (Dist. Khandwa), M.P.</li>
+              <li>Engineered <strong style="color:var(--accent)">8 structured functional modules</strong> — Home, About Us, Academics, Admissions, Campus Life, Student Corner, Placements, and Contact Us.</li>
+              <li>Implemented cross-browser compatibility, mobile-first grid layouts using Bootstrap 5, and clean information architecture for seamless student navigation.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 reveal">
+        <div class="project-card">
+          <div class="project-top">
+            <i class="bi bi-cpu-fill"></i>
+          </div>
+          <div class="project-body">
+            <h5 class="fw-bold mb-2">The Adaptive Automation</h5>
+            <p style="color:var(--muted);font-size:.93rem" class="mb-3">
+              <i class="bi bi-robot me-1"></i>
+              Robotics &amp; Automation Prototype
+            </p>
+
+            <div class="mb-3">
+              <span class="tech-badge">Arduino</span>
+              <span class="tech-badge">Sensors</span>
+              <span class="tech-badge">Embedded C</span>
+            </div>
+
+            <ul class="tl-list">
+              <li>Built a prototype using Arduino microcontrollers and sensor arrays to automate control workflows.</li>
+              <li>Programmed real-time sensor logic and calibrated hardware modules for consistent accuracy.</li>
+              <li>Debugged circuit bottlenecks during a 45-day intensive robotics training program.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= EDUCATION ================= -->
+<section class="section section-alt" id="education">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="eyebrow">Academic Background</div>
+      <h2 class="section-title">Education</h2>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+
+      <div class="col-lg-5 reveal">
+        <div class="edu-card">
+          <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+            <span class="tl-date"><i class="bi bi-calendar3 me-1"></i>2024 – 2027</span>
+            <span class="cgpa-pill">CGPA 7.02</span>
+          </div>
+          <h5 class="fw-bold mb-1">Diploma in Computer Science &amp; Engineering</h5>
+          <p style="color:var(--muted);font-size:.93rem" class="mb-0">
+            <i class="bi bi-mortarboard-fill me-1" style="color:var(--accent)"></i>
+            Government Polytechnic College — Harsud, Madhya Pradesh
+            <span class="badge rounded-pill ms-2"
+                  style="background:rgba(56,189,248,.15);color:var(--accent);border:1px solid rgba(56,189,248,.35)">
+              Pursuing
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-5 reveal">
+        <div class="edu-card">
+          <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+            <span class="tl-date"><i class="bi bi-calendar3 me-1"></i>2023 – 2024</span>
+            <span class="cgpa-pill">74.6%</span>
+          </div>
+          <h5 class="fw-bold mb-1">Class 10th (Secondary Education)</h5>
+          <p style="color:var(--muted);font-size:.93rem" class="mb-0">
+            <i class="bi bi-mortarboard-fill me-1" style="color:var(--accent)"></i>
+            Government CM RISE (Model) School — Harsud, Madhya Pradesh
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= CERTIFICATIONS ================= -->
+<section class="section" id="certifications">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="eyebrow">Continuous Learning</div>
+      <h2 class="section-title">Certifications</h2>
+    </div>
+
+    <div class="row g-3">
+
+      <div class="col-md-6 reveal">
+        <div class="cert-item">
+          <div class="cert-ico"><i class="bi bi-filetype-py"></i></div>
+          <div>
+            <h6 class="fw-bold mb-1">Basic Python for Data Science</h6>
+            <small>Online Technical Certification · December 2025</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 reveal">
+        <div class="cert-item">
+          <div class="cert-ico"><i class="bi bi-keyboard-fill"></i></div>
+          <div>
+            <h6 class="fw-bold mb-1">Domestic Data Entry Operator</h6>
+            <small>IT-ITeS Sector Skill Certification · Class 10th</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 reveal">
+        <div class="cert-item">
+          <div class="cert-ico"><i class="bi bi-bar-chart-line-fill"></i></div>
+          <div>
+            <h6 class="fw-bold mb-1">Microsoft Power BI Micro Certification</h6>
+            <small>Skill Course · ISO 9001:2015 Certified</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 reveal">
+        <div class="cert-item">
+          <div class="cert-ico"><i class="bi bi-filetype-html"></i></div>
+          <div>
+            <h6 class="fw-bold mb-1">HTML &amp; CSS Web Development</h6>
+            <small>LetsUpgrade Certification</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 reveal">
+        <div class="cert-item">
+          <div class="cert-ico"><i class="bi bi-robot"></i></div>
+          <div>
+            <h6 class="fw-bold mb-1">Robotics Science Certification</h6>
+            <small>Kamarta Robotics Technology &amp; Automation Pvt Ltd · July 2025</small>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="section section-alt" id="contact">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="eyebrow">Get In Touch</div>
+      <h2 class="section-title">Let's Work Together</h2>
+      <p style="color:var(--muted);max-width:620px;margin:1rem auto 0">
+        I'm currently open to internships, freelance projects, and full-time
+        opportunities. Whether you have a question or just want to say hi —
+        my inbox is always open!
+      </p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+
+      <div class="col-md-6 col-lg-3 reveal">
+        <a href="mailto:rajendrasarathe144@gmail.com" class="contact-card">
+          <div class="contact-ico"><i class="bi bi-envelope-fill"></i></div>
+          <div>
+            <div class="fw-semibold">Email</div>
+            <small>rajendrasarathe144@gmail.com</small>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-md-6 col-lg-3 reveal">
+        <a href="tel:+919302707097" class="contact-card">
+          <div class="contact-ico"><i class="bi bi-telephone-fill"></i></div>
+          <div>
+            <div class="fw-semibold">Phone</div>
+            <small>+91 93027 07097</small>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-md-6 col-lg-3 reveal">
+        <a href="https://linkedin.com/in/rajendra-sarathe" target="_blank"
+           rel="noopener" class="contact-card">
+          <div class="contact-ico"><i class="bi bi-linkedin"></i></div>
+          <div>
+            <div class="fw-semibold">LinkedIn</div>
+            <small>/in/rajendra-sarathe</small>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-md-6 col-lg-3 reveal">
+        <a href="https://github.com/rajendrasarathe7070" target="_blank"
+           rel="noopener" class="contact-card">
+          <div class="contact-ico"><i class="bi bi-github"></i></div>
+          <div>
+            <div class="fw-semibold">GitHub</div>
+            <small>@rajendrasarathe7070</small>
+          </div>
+        </a>
+      </div>
+
+    </div>
+
+    <div class="text-center mt-5 reveal">
+      <a href="mailto:rajendrasarathe144@gmail.com" class="btn btn-grad btn-lg">
+        <i class="bi bi-send-fill me-2"></i>Send Me a Message
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container">
+    <div class="row align-items-center gy-3">
+      <div class="col-md-6 text-center text-md-start">
+        <span class="fw-bold" style="color:var(--text);font-size:1.05rem">
+          Rajendra<span style="color:var(--accent)">.</span>
+        </span>
+        <span class="ms-2">© 2025 Rajendra Sarathe. All rights reserved.</span>
+      </div>
+      <div class="col-md-6 text-center text-md-end">
+        <span style="font-size:.86rem">
+          Built with <i class="bi bi-heart-fill" style="color:#ef4444"></i>
+          using <strong style="color:var(--accent)">Bootstrap 5</strong>
+        </span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button id="toTop" aria-label="Back to top">
+  <i class="bi bi-arrow-up"></i>
+</button>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 <script>
-    // वेबसाइट लाइव होने पर उसका URL लेगा, वरना आपका GitHub लिंक दिखाएगा
-    const currentUrl = window.location.href.startsWith('http') 
-        ? window.location.href 
-        : "https://github.com";
+/* ============ 1. Navbar shadow on scroll ============ */
+const nav = document.getElementById('mainNav');
+const toTop = document.getElementById('toTop');
 
-    document.getElementById("url-display").innerText = currentUrl;
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 40) {
+    nav.classList.add('scrolled');
+  } else {
+    nav.classList.remove('scrolled');
+  }
 
-    // QR Code जनरेट करने का कोड
-    new QRCode(document.getElementById("qrcode"), {
-        text: currentUrl,
-        width: 110,
-        height: 110,
-        colorDark : "#1e3a8a",
-        colorLight : "#ffffff",
-        correctLevel : QRCode.CorrectLevel.H
-    });
+  if (window.scrollY > 400) {
+    toTop.classList.add('show');
+  } else {
+    toTop.classList.remove('show');
+  }
+});
+
+/* ============ 2. Back to top ============ */
+toTop.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+/* ============ 3. Close navbar on mobile link click ============ */
+document.querySelectorAll('.nav-link').forEach(link => {
+  link.addEventListener('click', () => {
+    const collapse = document.getElementById('navMenu');
+    if (collapse.classList.contains('show')) {
+      new bootstrap.Collapse(collapse).hide();
+    }
+  });
+});
+
+/* ============ 4. Active nav link highlight ============ */
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+
+function highlightNav() {
+  const scrollY = window.scrollY + 120;
+  let current = '';
+
+  sections.forEach(sec => {
+    if (scrollY >= sec.offsetTop && scrollY < sec.offsetTop + sec.offsetHeight) {
+      current = sec.getAttribute('id');
+    }
+  });
+
+  navLinks.forEach(link => {
+    link.classList.remove('active');
+    if (link.getAttribute('href') === '#' + current) {
+      link.classList.add('active');
+    }
+  });
+}
+window.addEventListener('scroll', highlightNav);
+highlightNav();
+
+/* ============ 5. Scroll reveal animation ============ */
+const revealEls = document.querySelectorAll('.reveal');
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => {
+        entry.target.classList.add('visible');
+      }, i * 90);
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+revealEls.forEach(el => revealObserver.observe(el));
+
+/* ============ 6. Typing effect in hero ============ */
+const roles = [
+  'Python & Full-Stack Web Developer',
+  'Django Developer',
+  'Network & Automation Enthusiast',
+  'Problem Solver'
+];
+
+const typedEl = document.getElementById('typed');
+let roleIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typeEffect() {
+  const currentRole = roles[roleIndex];
+
+  if (!deleting) {
+    typedEl.textContent = currentRole.substring(0, charIndex + 1);
+    charIndex++;
+
+    if (charIndex === currentRole.length) {
+      deleting = true;
+      setTimeout(typeEffect, 1800);
+      return;
+    }
+    setTimeout(typeEffect, 70);
+  } else {
+    typedEl.textContent = currentRole.substring(0, charIndex - 1);
+    charIndex--;
+
+    if (charIndex === 0) {
+      deleting = false;
+      roleIndex = (roleIndex + 1) % roles.length;
+      setTimeout(typeEffect, 350);
+      return;
+    }
+    setTimeout(typeEffect, 35);
+  }
+}
+typeEffect();
 </script>
-
 </body>
 </html>
