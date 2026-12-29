@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rajendra Sarathe | Portfolio & Resume</title>
+    <!-- QR Code Library -->
+    <script src="https://cloudflare.com"></script>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #2563eb;
+            --text-dark: #1f2937;
+            --text-muted: #4b5563;
+            --bg-light: #f3f4f6;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Header Section */
+        header {
+            text-align: center;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+
+        header h1 {
+            color: var(--primary);
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+        }
+
+        header .subtitle {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin: 5px 0 10px;
+            font-size: 1.05rem;
+        }
+
+        .contact-info {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .contact-info a {
+            color: var(--secondary);
+            text-decoration: none;
+            margin: 0 5px;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        /* Sections */
+        section {
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 1.15rem;
+            text-transform: uppercase;
+            border-bottom: 1.5px solid #cbd5e1;
+            padding-bottom: 5px;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 8px 15px;
+            font-size: 0.95rem;
+        }
+
+        .skill-category {
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        /* Experience & Projects */
+        .item {
+            margin-bottom: 15px;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .item-sub {
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 0.92rem;
+            margin-bottom: 5px;
+        }
+
+        ul {
+            padding-left: 20px;
+            font-size: 0.95rem;
+        }
+
+        li {
+            margin-bottom: 4px;
+        }
+
+        /* QR & Action Bar */
+        .qr-section {
+            margin-top: 30px;
+            padding: 20px;
+            background: #eff6ff;
+            border: 1px dashed var(--secondary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .qr-text h3 {
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .qr-text p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 10px 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--secondary);
+        }
+
+        #qrcode {
+            background: white;
+            padding: 10px;
+            border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        /* Print Styles */
+        @media print {
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; padding: 10px; }
+            .no-print { display: none; }
+        }
+
+        @media (max-width: 600px) {
+            .skills-grid { grid-template-columns: 1fr; gap: 3px; }
+            .skill-category { margin-top: 8px; }
+            .container { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>RAJENDRA SARATHE</h1>
+        <div class="subtitle">Computer Science & Engineering Student | Python & Full-Stack Web Developer</div>
+        <div class="contact-info">
+            Harsud, Madhya Pradesh • +91 9302707097 • <a href="mailto:rajendrasarathe144@gmail.com">rajendrasarathe144@gmail.com</a><br>
+            LinkedIn: <a href="https://linkedin.com" target="_blank">https://linkedin.com</a> • 
+            GitHub: <a href="https://github.com" target="_blank">https://github.com</a>
+        </div>
+    </header>
+
+    <section>
+        <h2>Engineering Summary</h2>
+        <p style="font-size: 0.95rem;">
+            Results-driven Computer Science & Engineering diploma student with strong foundational knowledge in backend and frontend web development using Python, Django, PHP, SQL, and Bootstrap. Hands-on experience in building responsive institutional web applications, configuring enterprise network infrastructure, and developing embedded automation systems. Eager to apply software engineering principles to build scalable, efficient, and user-centric applications.
+        </p>
+    </section>
+
+    <section>
+        <h2>Technical Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-category">Programming & Web:</div>
+            <div>Python, PHP, SQL, HTML5, CSS3, Bootstrap 5</div>
+
+            <div class="skill-category">Frameworks & Libraries:</div>
+            <div>Django, Pandas & NumPy (Data Science Basics)</div>
+
+            <div class="skill-category">Databases & Analytics:</div>
+            <div>MySQL, SQLite, Power BI, MS Excel</div>
+
+            <div class="skill-category">Networking & Hardware:</div>
+            <div>LAN/WAN Configuration, IP Addressing, Subnetting, Routers & Switches, Arduino Microcontrollers</div>
+
+            <div class="skill-category">Developer Tools & IDEs:</div>
+            <div>PyCharm, Visual Studio Code, Git/GitHub, MS Office</div>
+
+            <div class="skill-category">Core Competencies:</div>
+            <div>Problem Solving, Analytical Thinking, System Troubleshooting, Time Management, Team Collaboration</div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Technical Experience</h2>
+        <div class="item">
+            <div class="item-header">
+                <span>Computer Network Intern — Netlink, Khandwa</span>
+                <span>Aug 2026 (2 Weeks)</span>
+            </div>
+            <ul>
+                <li>Configured, deployed, and troubleshot Local Area Networks (LAN), routers, and switches to ensure uninterrupted enterprise connectivity.</li>
+                <li>Diagnosed network latency and connectivity bottlenecks, reducing system downtime and improving infrastructure reliability.</li>
+                <li>Implemented IP addressing schemes, subnetting, and foundational network security protocols across client workstations.</li>
+                <li>Authored technical documentation for network topologies, hardware configurations, and diagnostic logs.</li>
+            </ul>
+        </div>
+
+        <div class="item">
+            <div class="item-header">
+                <span>Robotics & Automation Intern — Kamarta Robotics Technology & Automation Pvt Ltd</span>
+                <span>July 2025 (45 Days)</span>
+            </div>
+            <ul>
+                <li>Completed an intensive 45-day engineering training program in Robotics Science, securing 81.33% with a Grade 'A'.</li>
+                <li>Engineered "The Adaptive Automation" prototype using Arduino microcontrollers and sensor arrays to automate control workflows.</li>
+                <li>Programmed real-time sensor logic, debugged circuit bottlenecks, and calibrated hardware modules for consistent accuracy.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section>
+        <h2>Engineering Projects</h2>
+        <div class="item">
+            <div class="item-header">
+                <span>College Website Development — Govt. Polytechnic College, Harsud</span>
+                <span style="font-weight: 500; font-size: 0.9rem;">Tech Stack: HTML5, CSS3, Bootstrap 5, PHP/SQL</span>
+            </div>
+            <ul>
+                <li>Architected and developed a responsive, multi-module institutional web portal for Govt. Polytechnic College, Harsud (Dist. Khandwa), M.P.</li>
+                <li>Engineered 8 structured functional modules including Home, About Us, Academics, Admissions, Campus Life, Student Corner, Placements, and Contact Us.</li>
+                <li>Implemented cross-browser compatibility, mobile-first grid layouts using Bootstrap 5, and clean information architecture for seamless student navigation.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section>
+        <h2>Education</h2>
+        <div class="item">
+            <div class="item-header">
+                <span>Government Polytechnic College — Harsud, Madhya Pradesh</span>
+                <span>2024 – 2027 (Pursuing)</span>
+            </div>
+    <section>
+        <h2>Education</h2>
+        <div class="item">
+            <div class="item-header">
+                <span>Government Polytechnic College — Harsud, Madhya Pradesh</span>
+                <span>2024 – 2027 (Pursuing)</span>
+            </div>
+            <div class="item-sub">Diploma in Computer Science & Engineering • CGPA: 7.02</div>
+        </div>
+
+        <div class="item">
+            <div class="item-header">
+                <span>Government CM RISE (Model) School — Harsud, Madhya Pradesh</span>
+                <span>2023 – 2024</span>
+            </div>
+            <div class="item-sub">Class 10th (Secondary Education) • Percentage: 74.6%</div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Certifications</h2>
+        <ul>
+            <li><strong>Basic Python for Data Science</strong> — Online Technical Certification (December 2025)</li>
+            <li><strong>Domestic Data Entry Operator</strong> — IT-ITeS Sector Skill Certification (Class 10th)</li>
+            <li><strong>Microsoft Power BI Micro Certification</strong> — Skill Course (ISO 9001:2015 Certified)</li>
+            <li><strong>HTML & CSS Web Development Certification</strong> — LetsUpgrade</li>
+            <li><strong>Robotics Science Certification</strong> — Kamarta Robotics Technology & Automation Pvt Ltd (July 2025)</li>
+        </ul>
+    </section>
+
+    <!-- QR Code & Print Section -->
+    <div class="qr-section">
+        <div class="qr-text">
+            <h3>Scan to View Online Resume</h3>
+            <p id="url-display">Loading live URL...</p>
+            <button class="btn no-print" onclick="window.print()">Print / Save as PDF</button>
+        </div>
+        <div id="qrcode"></div>
+    </div>
+</div>
+
+<script>
+    // वेबसाइट लाइव होने पर उसका URL लेगा, वरना आपका GitHub लिंक दिखाएगा
+    const currentUrl = window.location.href.startsWith('http') 
+        ? window.location.href 
+        : "https://github.com";
+
+    document.getElementById("url-display").innerText = currentUrl;
+
+    // QR Code जनरेट करने का कोड
+    new QRCode(document.getElementById("qrcode"), {
+        text: currentUrl,
+        width: 110,
+        height: 110,
+        colorDark : "#1e3a8a",
+        colorLight : "#ffffff",
+        correctLevel : QRCode.CorrectLevel.H
+    });
+</script>
+
+</body>
+</html>
